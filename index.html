@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        header {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        nav {
+            background: #343a40;
+            color: white;
+            padding: 1rem;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #007bff;
+        }
+        section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about {
+            background: white;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .skill {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .project {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .contact {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>WSS</h1>
+        <p>前端开发工程师 | UI/UX 设计师</p>
+    </header>
+    
+<nav>
+        <ul>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#portfolio">作品集</a></li>
+            <li><a href="#contact">联系我</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="about" class="about">
+            <h2>关于我</h2>
+            <p>你好！我是WSS，一名专注于前端开发和UI/UX设计的工程师。拥有5年以上开发经验，擅长使用HTML、CSS、JavaScript和现代框架如React和Vue.js。我热爱创造美观、响应式且用户友好的界面。</p>
+        </section>
+        
+        <section id="skills" class="skills">
+            <h2>技能</h2>
+            <div class="skill">
+                <h3>HTML5/CSS3</h3>
+                <p>精通语义化标签和现代CSS布局</p>
+            </div>
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>熟练掌握ES6+语法和DOM操作</p>
+            </div>
+            <div class="skill">
+                <h3>React</h3>
+                <p>有多个大型项目开发经验</p>
+            </div>
+            <div class="skill">
+                <h3>Vue.js</h3>
+                <p>熟悉Vue2/3生态</p>
+            </div>
+            <div class="skill">
+                <h3>UI/UX设计</h3>
+                <p>能使用Figma进行界面设计</p>
+            </div>
+        </section>
+        
+        <section id="portfolio" class="portfolio">
+            <h2>作品集</h2>
+            <div class="project">
+                <h3>企业官网</h3>
+                <p>为某科技公司设计并开发的响应式官网</p>
+                <a href="#">查看项目</a>
+            </div>
+            <div class="project">
+                <h3>电商平台</h3>
+                <p>使用React开发的完整电商平台</p>
+                <a href="#">查看项目</a>
+            </div>
+            <div class="project">
+                <h3>个人博客</h3>
+                <p>基于Vue.js的静态博客系统</p>
+                <a href="#">查看项目</a>
+            </div>
+        </section>
+        
+        <section id="contact" class="contact">
+            <h2>联系我</h2>
+            <p>邮箱: zhangsan@example.com</p>
+            <p>电话: 138-1234-5678</p>
+            <p>GitHub: <a href="https://github.com/zhangsan">github.com/zhangsan</a></p>
+        </section>
+    </main>
+    
+    <footer>
+      <p>&copy; 2026 张三. 保留所有权利.</p>
+</footer>
+</body>
+</html>
