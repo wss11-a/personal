@@ -3,168 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页</title>
+    <title>学生主页导航</title>
     <style>
+        /* 全局重置与背景设置 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
+            /* 深色背景衬托渐变光效 */
+            background-color: #0f0f1a;
+            padding: 40px 20px;
+            min-height: 100vh;
             font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
         }
-        header {
-            background: #007bff;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
+
+        h1 {
+            文本对齐: 居中;
+            margin-bottom: 40px;
+            背景: 线性渐变(45度, #00dbde, #fc00ff);
+            -webkit-背景裁剪: 文本;
+            color: transparent;
+            字体大小: 2.5em;
+            font-weight: 700;
         }
-        nav {
-            background: #343a40;
-            color: white;
-            padding: 1rem;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-        }
-        nav ul li {
-            margin: 0 1rem;
-        }
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        nav ul li a:hover {
-            color: #007bff;
-        }
-        section {
-            padding: 2rem;
-            max-width: 1200px;
+
+        /* 卡片网格布局 */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
             margin: 0 auto;
         }
-        .about {
-            background: white;
-            margin-bottom: 2rem;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+        /* 卡片基础样式 */
+        .card {
+            /* 渐变边框模拟 */
+            position: relative;
+            border-radius: 16px;
+            padding: 2px;
+            /* 动态渐变背景 */
+            background: linear-gradient(45deg, #ff0080, #7928ca, #00ff80, #00f0ff);
+            background-size: 400% 400%;
+            animation: gradientFlow 4s ease infinite; /* 启动动画 */
+            z-index: 1;
         }
-        .skills {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-        .skill {
-            background: white;
-            padding: 1rem;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .portfolio {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-        }
-        .project {
-            background: white;
-            padding: 1rem;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .contact {
-            background: white;
-            padding: 1rem;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        footer {
-            background: #343a40;
-            color: white;
+
+        /* 磨砂玻璃内容层 */
+        .card-content {
+            background: #1a1a2e; /* 深色半透明背景 */
+            border-radius: 14px;
+            padding: 24px;
+            color: #ffffff;
             text-align: center;
-            padding: 1rem;
-            margin-top: 2rem;
+            backdrop-filter: blur(10px); /* 磨砂效果 */
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
+
+        /* 悬停特效 - 扩散光晕 */
+        .card:hover {
+            animation: gradientFlow 2s ease infinite; /* 加速动画 */
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* 悬停时内部发光 */
+        .card:hover .card-content {
+            box-shadow: 0 0 20px rgba(121, 40, 202, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* 动态渐变关键帧 */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 座位号徽章 */
+        .seat {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0 auto 15px;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 138, 0, 0.6);
+        }
+
+        /* 专业分类颜色标签 */
+        .major-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            字体大小: 0.8em;
+            上边距: 10px;
+        }
+
+        .jsyy { background: linear-gradient(45deg, #00ff80, #00f0ff); -webkit-background-clip: text; color: transparent; }
+        .sjmt { background: linear-gradient(45deg, #ff0080, #ff8a00); -webkit-background-clip: text; color: transparent; }
+        .jsjyw { background: linear-gradient(45deg, #7928ca, #ff0080); -webkit-background-clip: text; color: transparent; }
+
+    a {
+	text-decoration: none;
+}
     </style>
 </head>
 <body>
-    <header>
-        <h1>WSS</h1>
-        <p>前端开发工程师 | UI/UX 设计师</p>
-    </header>
-    
-<nav>
-        <ul>
-            <li><a href="#about">关于我</a></li>
-            <li><a href="#skills">技能</a></li>
-            <li><a href="#portfolio">作品集</a></li>
-            <li><a href="#contact">联系我</a></li>
-        </ul>
-    </nav>
-    
-    <main>
-        <section id="about" class="about">
-            <h2>关于我</h2>
-            <p>你好！我是WSS，一名专注于前端开发和UI/UX设计的工程师。拥有5年以上开发经验，擅长使用HTML、CSS、JavaScript和现代框架如React和Vue.js。我热爱创造美观、响应式且用户友好的界面。</p>
-        </section>
-        
-        <section id="skills" class="skills">
-            <h2>技能</h2>
-            <div class="skill">
-                <h3>HTML5/CSS3</h3>
-                <p>精通语义化标签和现代CSS布局</p>
-            </div>
-            <div class="skill">
-                <h3>JavaScript</h3>
-                <p>熟练掌握ES6+语法和DOM操作</p>
-            </div>
-            <div class="skill">
-                <h3>React</h3>
-                <p>有多个大型项目开发经验</p>
-            </div>
-            <div class="skill">
-                <h3>Vue.js</h3>
-                <p>熟悉Vue2/3生态</p>
-            </div>
-            <div class="skill">
-                <h3>UI/UX设计</h3>
-                <p>能使用Figma进行界面设计</p>
-            </div>
-        </section>
-        
-        <section id="portfolio" class="portfolio">
-            <h2>作品集</h2>
-            <div class="project">
-                <h3>企业官网</h3>
-                <p>为某科技公司设计并开发的响应式官网</p>
-                <a href="#">查看项目</a>
-            </div>
-            <div class="project">
-                <h3>电商平台</h3>
-                <p>使用React开发的完整电商平台</p>
-                <a href="#">查看项目</a>
-            </div>
-            <div class="project">
-                <h3>个人博客</h3>
-                <p>基于Vue.js的静态博客系统</p>
-                <a href="#">查看项目</a>
-            </div>
-        </section>
-        
-        <section id="contact" class="contact">
-            <h2>联系我</h2>
-            <p>邮箱: zhangsan@example.com</p>
-            <p>电话: 138-1234-5678</p>
-            <p>GitHub: <a href="https://github.com/zhangsan">github.com/zhangsan</a></p>
-        </section>
-    </main>
-    
-    <footer>
-      <p>&copy; 2026 张三. 保留所有权利.</p>
-</footer>
+
+    <h1>🚀 学生数据大屏导航</h1>
+
+    <div class="container" id="studentList">
+        <!-- 卡片将通过 JavaScript 动态生成 -->
+    </div>
+
+<script>
+        // 您提供的原始数据
+        const students = [
+            {座位: 11, 姓名: “李梓萌”, 专业: “计算机应用”, 成绩: 0, 状态: “待定”},
+            {座位: 14, 姓名: "景国炯", 专业: "计算机应用", 成绩: 0, 状态: "待定"},
+            {座位: 25, 姓名: "张昊阳", 专业: "计算机平面", 成绩: 0, 状态: "待定"},
+            {seat: 17, name: "殷家轩", major: "计算机应用", score: 0, status: "pending"},
+            {座位: 21, 姓名: "李文博", 专业: "计算机平面", 成绩: 0, 状态: "待定"},
+            {座位: 15, 姓名: “于淑茜”, 专业: “计算机平面”, 成绩: 0, 状态: “待定”},
+            {座位: 27, 姓名: “魏震宇”, 专业: “数字媒体”, 成绩: 0, 状态: “待定”},
+            {座位: 20, 姓名: "刘子轩", 专业: "数字媒体", 成绩: 0, 状态: "待定"},
+            {座位: 19, 姓名: "孙溍钖", 专业: "数字媒体", 成绩: 0, 状态: "待定"},
+            {座位: 18, 姓名: "王深钰", 专业: "计算机应用", 成绩: 0, 状态: "待定"},
+            {座位: 28, 姓名: "王一凝", 专业: "计算机应用", 成绩: 0, 状态: "待定"},
+            {座位: 26, 姓名: “马艺腾”, 专业: “计算机应用”, 成绩: 0, 状态: “待定”},
+            {座位: 29, 姓名: “冯俊钦”, 专业: “计算机应用”, 成绩: 0, 状态: “待定”},
+            {座位: 23, 姓名: "李好", 专业: "计算机应用", 成绩: 0, 状态: "待定"},
+            {座位: 22, 姓名: “李子俊”, 专业: “计算机应用”, 成绩: 0, 状态: “待定”},
+            {座位: 24, 姓名: "张煜坤", 专业: "数字媒体", 成绩: 0, 状态: "待定"},
+            {座位: 12, 姓名: "范雨歌", 专业: "计算机应用", 成绩: 0, 状态: "待定"},
+            {座位: 13, 姓名: "郝鑫淼", 专业: "数字媒体", 成绩: 0, 状态: "待定"},
+            {座位: 40, 姓名: “张浩然”, 专业: “数字媒体”, 成绩: 0, 状态: “待定”},
+            {座位: 16, 姓名: "张书豪", 专业: "计算机应用", 成绩: 0, 状态: "待定"}
+        ];
+
+        // 1. 按照座位号排序 (从小到大)
+        学生.排序((a, b) => a.座位 - b.座位);
+
+        // 2. 生成卡片
+        常量 容器 = 文档.getElementById('学生列表');
+
+        学生.forEach(学生 => {
+            // 🔗 跳转链接逻辑
+            const link = `seat_${学生.seat}.html`; 
+
+            // 根据专业分配CSS类名用于颜色区分
+            let majorClass = '';
+            如果 (学生.专业.包含('计算机应用')) 专业班级 = 'jsjyw';
+            否则 如果 (学生.专业.包含('计算机平面')) 专业班级 = 'jsyy';
+            否则 如果 (学生.专业.包含('数字媒体')) 专业类别 = 'sjmt';
+
+            const card = document.createElement('a');
+            card.href = link;
+            card.className = 'card';
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <div class="seat">${student.seat}</div>
+                    <h3 style="color: #00d8ff; margin-bottom: 10px; font-size: 1.4em;">${student.name}</h3>
+                    <div class="major-tag ${majorClass}">${student.major}</div>
+                </div>
+            `;
+            
+            container.appendChild(card);
+        });
+    </script>
+
 </body>
 </html>
